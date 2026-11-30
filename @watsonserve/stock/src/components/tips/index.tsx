@@ -14,7 +14,7 @@ export default function Tips(props: IProps) {
   const holidays = useMemo(() => _holidays.map(item => ({
     ...item,
     desc: item.desc.split('; ')
-  })), [comingDivs]);
+  })), [_holidays]);
   const dividends = useMemo(() => comingDivs.map(item => item.split('\t')), [comingDivs]);
 
   return (
