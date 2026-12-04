@@ -122,14 +122,14 @@ export default function Records() {
   const data = records.map(item => viewRow(classes, headerFileds, item));
 
   return (
-    <div className={`app ${pageClasses.records}`}>
+    <div className={pageClasses['records-page']}>
       <RecordFilters
         market={market}
         tradeType={tradeType}
         onMarketChange={handleMarketChange}
         onTradeTypeChange={handleTradeTypeChange}
       />
-      <div className={pageClasses.scroll} ref={scrollRef} onScroll={handleScroll}>
+      <div className={pageClasses['scroll-wrapper']} ref={scrollRef} onScroll={handleScroll}>
         <DataTable headerFileds={headerFileds} viewData={data} />
       </div>
     </div>

@@ -9,8 +9,25 @@
 }
 
 .tips-category {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 8px;
   color: #fff;
+
+  :global(.some-button) {
+    display: flex;
+    width: 24px;
+    height: 24px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .tips-flush {
+    fill: #ddd;
+    width: 16px;
+    height: 16px;
+  }
 }
 
 .tips-detail {
