@@ -18,7 +18,7 @@ importers:
         specifier: ^4.21.0
         version: 4.23.1
       typescript:
-        specifier: ^6.0.2
+        specifier: ^6.0.3
         version: 6.0.3
 
   '@watsonserve/asm':
@@ -27,7 +27,7 @@ importers:
         specifier: ^0.28.10
         version: 0.28.20
       typescript:
-        specifier: ^6.0.2
+        specifier: ^6.0.3
         version: 6.0.3
 
   '@watsonserve/audioplayer':
@@ -58,7 +58,7 @@ importers:
         specifier: ^0.12.0
         version: 0.12.0(rollup@3.30.0)
       typescript:
-        specifier: ^6.0.2
+        specifier: ^6.0.3
         version: 6.0.3
 
   '@watsonserve/connector':
@@ -95,14 +95,14 @@ importers:
         specifier: ^2.2.4
         version: 2.2.4(rollup@4.62.2)
       typescript:
-        specifier: ^6.0.2
+        specifier: ^6.0.3
         version: 6.0.3
 
   '@watsonserve/electron':
     dependencies:
       '@watsonserve/audio-player':
         specifier: 0.0.1-alpha.1
-        version: 0.0.1-alpha.1(typescript@4.9.5)
+        version: 0.0.1-alpha.1(typescript@6.0.3)
       electron:
         specifier: ^32.0.1
         version: 32.3.3(supports-color@7.2.0)
@@ -110,8 +110,8 @@ importers:
         specifier: link:D:/source/space-view/@watsonserve/resources
         version: link:../../D:/source/space-view/@watsonserve/resources
       typescript:
-        specifier: ^4.1.2
-        version: 4.9.5
+        specifier: ^6.0.3
+        version: 6.0.3
     devDependencies:
       '@rollup/plugin-commonjs':
         specifier: ^21.0.1
@@ -124,7 +124,7 @@ importers:
         version: 5.0.7(rollup@3.30.0)
       '@rollup/plugin-typescript':
         specifier: ^11.1.1
-        version: 11.1.6(rollup@3.30.0)(tslib@2.8.1)(typescript@4.9.5)
+        version: 11.1.6(rollup@3.30.0)(tslib@2.8.1)(typescript@6.0.3)
       cross-env:
         specifier: ^7.0.3
         version: 7.0.3
@@ -136,7 +136,7 @@ importers:
         version: 2.2.0
       rollup-plugin-typescript2:
         specifier: ^0.31.0
-        version: 0.31.2(rollup@3.30.0)(ts-toolbelt@9.6.0)(typescript@4.9.5)
+        version: 0.31.2(rollup@3.30.0)(ts-toolbelt@9.6.0)(typescript@6.0.3)
 
   '@watsonserve/i18n':
     dependencies:
@@ -227,8 +227,8 @@ importers:
   '@watsonserve/resources':
     dependencies:
       typescript:
-        specifier: ^4.1.2
-        version: 4.9.5
+        specifier: ^6.0.3
+        version: 6.0.3
     devDependencies:
       '@rollup/plugin-commonjs':
         specifier: ^21.0.1
@@ -241,7 +241,7 @@ importers:
         version: 5.0.7(rollup@3.30.0)
       '@rollup/plugin-typescript':
         specifier: ^11.1.1
-        version: 11.1.6(rollup@3.30.0)(tslib@2.8.1)(typescript@4.9.5)
+        version: 11.1.6(rollup@3.30.0)(tslib@2.8.1)(typescript@6.0.3)
       '@types/node':
         specifier: ^25.8.0
         version: 25.9.5
@@ -256,7 +256,7 @@ importers:
         version: 2.2.0
       rollup-plugin-typescript2:
         specifier: ^0.31.0
-        version: 0.31.2(rollup@3.30.0)(ts-toolbelt@9.6.0)(typescript@4.9.5)
+        version: 0.31.2(rollup@3.30.0)(ts-toolbelt@9.6.0)(typescript@6.0.3)
 
   '@watsonserve/stock':
     dependencies:
@@ -273,8 +273,8 @@ importers:
         specifier: ^5.1.20
         version: 5.1.20
       '@watsonserve/connector':
-        specifier: ^0.0.5
-        version: 0.0.5(@watsonserve/utils@@watsonserve+utils+dist)(events@3.3.0)
+        specifier: ^0.0.6
+        version: 0.0.6(@watsonserve/utils@@watsonserve+utils+dist)(events@3.3.0)
       '@watsonserve/ui':
         specifier: workspace:../ui/dist
         version: link:../ui/dist
@@ -368,7 +368,7 @@ importers:
         specifier: ^4.0.2
         version: 4.0.2(postcss@8.5.23)
       typescript:
-        specifier: ^6.0.2
+        specifier: ^6.0.3
         version: 6.0.3
 
   '@watsonserve/utils':
@@ -411,7 +411,7 @@ importers:
         specifier: ^0.2.0
         version: 0.2.0
       typescript:
-        specifier: ^6.0.2
+        specifier: ^6.0.3
         version: 6.0.3
 
   '@watsonserve/web':
@@ -456,8 +456,8 @@ importers:
         specifier: ^7.9.5
         version: 7.18.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       typescript:
-        specifier: ^5.8.3
-        version: 5.9.3
+        specifier: ^6.0.3
+        version: 6.0.3
     devDependencies:
       '@rsbuild/core':
         specifier: ^1.6.2
@@ -473,7 +473,7 @@ importers:
         version: 1.3.3(@rsbuild/core@1.7.6)(@rspack/core@2.1.5(@swc/helpers@0.5.23))(supports-color@7.2.0)
       '@rsbuild/plugin-svgr':
         specifier: ^1.2.0
-        version: 1.3.1(@rsbuild/core@1.7.6)(supports-color@7.2.0)(typescript@5.9.3)
+        version: 1.3.1(@rsbuild/core@1.7.6)(supports-color@7.2.0)(typescript@6.0.3)
 
 packages:
 
@@ -1491,8 +1491,8 @@ packages:
       '@watsonserve/utils': ^0.0.1-alpha.3
       events: ^3.3.0
 
-  '@watsonserve/connector@0.0.5':
-    resolution: {integrity: sha512-PIAlDnyGyMRGBubZL4KFH0B4phwsp30HvcoEfrSJCLVJ/mL0aqjhoSwPZ0b1IWvcpnSJdvN3Mo+6U68AhdBCyg==}
+  '@watsonserve/connector@0.0.6':
+    resolution: {integrity: sha512-bCMFQxR3TGGzLBi2tvMZaIseYrC+yO8XRGRRjTvjbQ3NYWwSMgGeMbktTxi12Rnmq60oP/0TKJtypBtAEQ5Y0Q==}
     peerDependencies:
       '@watsonserve/utils': ^0.0.1
       events: ^3.3.0
@@ -3457,11 +3457,6 @@ packages:
   typedarray@0.0.6:
     resolution: {integrity: sha512-/aCDEGatGvZ2BIk+HmLf4ifCJFwvKFNb9/JeZPMulfgFracn9QFcAf5GO8B/mweUjSoblS5In0cWhqpfs/5PQA==}
 
-  typescript@4.9.5:
-    resolution: {integrity: sha512-1FXk9E2Hm+QzZQ7z+McJiHL4NW1F2EzMu9Nq9i3zAaGqibafqYwCVU6WyWAuyQRRzOlxou8xZSyXLEN8oKj24g==}
-    engines: {node: '>=4.2.0'}
-    hasBin: true
-
   typescript@5.9.3:
     resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
     engines: {node: '>=14.17'}
@@ -4037,15 +4032,6 @@ snapshots:
     optionalDependencies:
       rollup: 3.30.0
 
-  '@rollup/plugin-typescript@11.1.6(rollup@3.30.0)(tslib@2.8.1)(typescript@4.9.5)':
-    dependencies:
-      '@rollup/pluginutils': 5.4.0(rollup@3.30.0)
-      resolve: 1.22.12
-      typescript: 4.9.5
-    optionalDependencies:
-      rollup: 3.30.0
-      tslib: 2.8.1
-
   '@rollup/plugin-typescript@11.1.6(rollup@3.30.0)(tslib@2.8.1)(typescript@6.0.3)':
     dependencies:
       '@rollup/pluginutils': 5.4.0(rollup@3.30.0)
@@ -4314,21 +4300,6 @@ snapshots:
       - supports-color
       - webpack
 
-  '@rsbuild/plugin-svgr@1.3.1(@rsbuild/core@1.7.6)(supports-color@7.2.0)(typescript@5.9.3)':
-    dependencies:
-      '@rsbuild/plugin-react': 1.4.6(@rsbuild/core@1.7.6)
-      '@svgr/core': 8.1.0(supports-color@7.2.0)(typescript@5.9.3)
-      '@svgr/plugin-jsx': 8.1.0(@svgr/core@8.1.0(supports-color@7.2.0)(typescript@6.0.3))(supports-color@7.2.0)
-      '@svgr/plugin-svgo': 8.1.0(@svgr/core@8.1.0(supports-color@7.2.0)(typescript@6.0.3))(typescript@5.9.3)
-      deepmerge: 4.3.1
-      loader-utils: 3.3.1
-    optionalDependencies:
-      '@rsbuild/core': 1.7.6
-    transitivePeerDependencies:
-      - supports-color
-      - typescript
-      - webpack-hot-middleware
-
   '@rsbuild/plugin-svgr@1.3.1(@rsbuild/core@1.7.6)(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:
       '@rsbuild/plugin-react': 1.4.6(@rsbuild/core@1.7.6)
@@ -4549,17 +4520,6 @@ snapshots:
       '@svgr/babel-plugin-transform-react-native-svg': 8.1.0(@babel/core@7.29.7(supports-color@7.2.0))
       '@svgr/babel-plugin-transform-svg-component': 8.0.0(@babel/core@7.29.7(supports-color@7.2.0))
 
-  '@svgr/core@8.1.0(supports-color@7.2.0)(typescript@5.9.3)':
-    dependencies:
-      '@babel/core': 7.29.7(supports-color@7.2.0)
-      '@svgr/babel-preset': 8.1.0(@babel/core@7.29.7(supports-color@7.2.0))
-      camelcase: 6.3.0
-      cosmiconfig: 8.3.6(typescript@5.9.3)
-      snake-case: 3.0.4
-    transitivePeerDependencies:
-      - supports-color
-      - typescript
-
   '@svgr/core@8.1.0(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:
       '@babel/core': 7.29.7(supports-color@7.2.0)
@@ -4585,15 +4545,6 @@ snapshots:
       svg-parser: 2.0.4
     transitivePeerDependencies:
       - supports-color
-
-  '@svgr/plugin-svgo@8.1.0(@svgr/core@8.1.0(supports-color@7.2.0)(typescript@6.0.3))(typescript@5.9.3)':
-    dependencies:
-      '@svgr/core': 8.1.0(supports-color@7.2.0)(typescript@6.0.3)
-      cosmiconfig: 8.3.6(typescript@5.9.3)
-      deepmerge: 4.3.1
-      svgo: 3.3.4
-    transitivePeerDependencies:
-      - typescript
 
   '@svgr/plugin-svgo@8.1.0(@svgr/core@8.1.0(supports-color@7.2.0)(typescript@6.0.3))(typescript@6.0.3)':
     dependencies:
@@ -4702,11 +4653,11 @@ snapshots:
       '@types/node': 26.1.1
     optional: true
 
-  '@watsonserve/audio-player@0.0.1-alpha.1(typescript@4.9.5)':
+  '@watsonserve/audio-player@0.0.1-alpha.1(typescript@6.0.3)':
     dependencies:
       '@types/node': 20.19.43
       '@watsonserve/utils': 0.0.1-alpha.5
-      typescript: 4.9.5
+      typescript: 6.0.3
 
   '@watsonserve/audio-player@0.0.1-alpha.2':
     dependencies:
@@ -4730,7 +4681,7 @@ snapshots:
     transitivePeerDependencies:
       - tslib
 
-  '@watsonserve/connector@0.0.5(@watsonserve/utils@@watsonserve+utils+dist)(events@3.3.0)':
+  '@watsonserve/connector@0.0.6(@watsonserve/utils@@watsonserve+utils+dist)(events@3.3.0)':
     dependencies:
       '@watsonserve/utils': link:@watsonserve/utils/dist
       events: 3.3.0
@@ -5038,15 +4989,6 @@ snapshots:
   core-js@3.47.0: {}
 
   core-util-is@1.0.3: {}
-
-  cosmiconfig@8.3.6(typescript@5.9.3):
-    dependencies:
-      import-fresh: 3.3.1
-      js-yaml: 4.3.0
-      parse-json: 5.2.0
-      path-type: 4.0.0
-    optionalDependencies:
-      typescript: 5.9.3
 
   cosmiconfig@8.3.6(typescript@6.0.3):
     dependencies:
@@ -6589,7 +6531,7 @@ snapshots:
       magic-string: 0.25.9
       rollup-pluginutils: 2.8.2
 
-  rollup-plugin-typescript2@0.31.2(rollup@3.30.0)(ts-toolbelt@9.6.0)(typescript@4.9.5):
+  rollup-plugin-typescript2@0.31.2(rollup@3.30.0)(ts-toolbelt@9.6.0)(typescript@6.0.3):
     dependencies:
       '@rollup/pluginutils': 4.2.1
       '@yarn-tool/resolve-package': 1.0.47(ts-toolbelt@9.6.0)
@@ -6598,7 +6540,7 @@ snapshots:
       resolve: 1.22.12
       rollup: 3.30.0
       tslib: 2.8.1
-      typescript: 4.9.5
+      typescript: 6.0.3
     transitivePeerDependencies:
       - ts-toolbelt
 
@@ -6920,8 +6862,6 @@ snapshots:
   typedarray-to-buffer@1.0.4: {}
 
   typedarray@0.0.6: {}
-
-  typescript@4.9.5: {}
 
   typescript@5.9.3: {}
 

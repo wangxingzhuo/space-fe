@@ -17,7 +17,7 @@
     "rollup-plugin-typescript2": "^0.31.0"
   },
   "peerDependencies": {
-    "typescript": "^4.1.2"
+    "typescript": "^6.0.3"
   },
   "dependencies": {
     "resources": "link:D:/source/space-view/@watsonserve/resources",

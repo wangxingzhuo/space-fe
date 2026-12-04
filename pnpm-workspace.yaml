@@ -14,3 +14,4 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - '@watsonserve/ui@0.0.8'
+  - '@watsonserve/connector@0.0.6'

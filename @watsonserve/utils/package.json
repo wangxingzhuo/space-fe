@@ -24,7 +24,7 @@
     "@rollup/plugin-typescript": "^12.3.0",
     "rollup": "^4.60.4",
     "rollup-plugin-asc": "^0.2.0",
-    "typescript": "^6.0.2"
+    "typescript": "^6.0.3"
   },
   "license": "MIT",
   "type": "module"

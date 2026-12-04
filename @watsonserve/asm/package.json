@@ -9,7 +9,7 @@
   },
   "devDependencies": {
     "assemblyscript": "^0.28.10",
-    "typescript": "^6.0.2"
+    "typescript": "^6.0.3"
   },
   "license": "MIT",
   "type": "module"

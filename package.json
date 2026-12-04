@@ -26,7 +26,7 @@
     "@rsbuild/plugin-svgr": "^1.2.2",
     "@types/node": "^25.8.0",
     "tsx": "^4.21.0",
-    "typescript": "^6.0.2"
+    "typescript": "^6.0.3"
   },
   "packageManager": "pnpm@11.17.0"
 }

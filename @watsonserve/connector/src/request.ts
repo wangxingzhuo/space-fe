@@ -37,7 +37,7 @@ interface IRsp {
   ok: boolean;
   status: number;
   statusText: string;
-  data: string | ArrayBuffer | Record<string, any>;
+  data: string | ArrayBuffer | Record<string, any> | null;
 }
 
 const fetch = globalThis.fetch;
@@ -133,18 +133,21 @@ function responseParse(rsp: IBaseResp): IRsp {
   const contentType = (headers.get('Content-Type') || '').split(';')[0];
   const isTxt = contentType.startsWith('text/');
   let txtBody = '';
-  if (isTxt || contentType === ContentType.JSON) {
-    txtBody = new TextDecoder('utf-8').decode(body);
-  }
+  let data: string | ArrayBuffer | Record<string, any> | null = null;
 
-  let data: string | ArrayBuffer | Record<string, any>;
-  switch (contentType) {
-    case ContentType.JSON:
-      data = JSON.parse(txtBody);
-      break;
-    case ContentType.PROTOBUF:
-    default:
-      data = isTxt ? txtBody : body;
+  if (body.byteLength) {
+    if (isTxt || contentType === ContentType.JSON) {
+      txtBody = new TextDecoder('utf-8').decode(body);
+    }
+
+    switch (contentType) {
+      case ContentType.JSON:
+        data = JSON.parse(txtBody);
+        break;
+      case ContentType.PROTOBUF:
+      default:
+        data = isTxt ? txtBody : body;
+    }
   }
 
   return { ok, status, statusText, data };
