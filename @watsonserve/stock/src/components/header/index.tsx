@@ -13,7 +13,7 @@ import IconBell from '@/assets/icons/bell.svg';
 import IconList from '@/assets/icons/list.svg';
 
 export default function Header() {
-  const { state, loadCalendarTips } = useStore();
+  const { state, loadCalendarTips, frush } = useStore();
   const { usr, comingDivs = [], holidays = [] } = state;
   const [menuShow, showMenu] = useState(false);
   const [recordFormHasShow, showRecordForm] = useState(false);
@@ -73,7 +73,7 @@ export default function Header() {
       </header>
       {menuShow && <ContextMenu onClick={handleMenu} onClose={() => showMenu(false)} />}
       {recordFormHasShow && <RecordTrade onSubmit={handleSubmit} onClose={() => showRecordForm(false)} />}
-      {tipsShow && <Tips holidays={holidays} comingDivs={comingDivs} onClose={() => showTips(false)} />}
+      {tipsShow && <Tips holidays={holidays} comingDivs={comingDivs} onFrush={frush} onClose={() => showTips(false)} />}
     </>
   );
 }

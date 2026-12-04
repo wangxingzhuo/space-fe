@@ -1,11 +1,14 @@
 import { useMemo } from 'react';
 import { IHoliday } from '@/entities';
 import Modal from '@/components/modal';
+import Button from '@watsonserve/ui/button';
 import classes from './index.module.styl';
+import IconTurn from '@/assets/icons/turn.svg';
 
 interface IProps {
   holidays: IHoliday[];
   comingDivs: string[];
+  onFrush: () => void;
   onClose: () => void;
 }
 
@@ -30,7 +33,12 @@ export default function Tips(props: IProps) {
 
         <hr />
 
-        <h4 className={classes['tips-category']}>Dividends</h4>
+        <h4 className={classes['tips-category']}>
+          Dividends
+          <Button type="round" className={classes['btn-bell']} title="tip" onClick={props.onFrush}>
+            <IconTurn className={classes['tips-flush']} />
+          </Button>
+        </h4>
         <table className={classes['tips-table']}>
           <thead>
             <tr>

@@ -1,5 +1,5 @@
 import { useCallback, useReducer, useRef } from 'react';
-import { loadUsr, loadHoldings as __loadHoldings, loadRR, loadCalendar, ISummaryResp } from '@/api';
+import { loadUsr, loadHoldings as __loadHoldings, loadRR, loadCalendar, ISummaryResp, frushDividend } from '@/api';
 import { IROR, IState, ISumInfo, ISummary, IViewData } from '@/entities';
 import { comput } from '@/helpers/ror';
 import { loadSettings } from '@/helpers/settings';
@@ -135,6 +135,18 @@ function comingDividends(stocks: IViewData[], recentlyDividends: any[], lastDivD
   });
 }
 
+
+async function loadFundation(rMgr: RInfoMgr, currency: string, fiscalYear: string) {
+  const { stocks, recentlyDividends, lastDivDate: _lastDivDate, sumInfo } = await rMgr.loadHoldings(currency);
+  const lastDivDate = _lastDivDate || ~~(new Date().getTime() / 1000);
+  const comingDivs = comingDividends(stocks, recentlyDividends, lastDivDate);
+
+  const resp = await fetch(`/category.json?ncs=${stocks.map(({ nc }) => nc).join(',')}`);
+  const categoryDict = await resp.json();
+
+  return { stocks, comingDivs, sumInfo, categoryDict };
+}
+
 export function useData() {
   const rInfoMgr = useRef(new RInfoMgr());
   const [state, dispatch] = useReducer(
@@ -156,21 +168,24 @@ export function useData() {
     dispatch({ dateSeg: tSeg, currency });
     const sumInfo = await rInfoMgr.current.getSumInfo(tSeg, currency);
     dispatch({ sumInfo });
-  }, [state]);
+  }, []);
 
   const initial = useCallback(async () => {
     const settings = await loadSettings();
     const { currency, fiscalYear } = settings;
     rInfoMgr.current.setFiscalYearStartDate(fiscalYear);
-    const { stocks, recentlyDividends, lastDivDate: _lastDivDate, sumInfo } = await rInfoMgr.current.loadHoldings(currency);
-    let lastDivDate = _lastDivDate || ~~(new Date().getTime() / 1000);
-    const comingDivs = comingDividends(stocks, recentlyDividends, lastDivDate);
-
-    const resp = await fetch(`/category.json?ncs=${stocks.map(({ nc }) => nc).join(',')}`);
-    const categoryDict = await resp.json();
+    const { stocks, comingDivs, sumInfo, categoryDict } = await loadFundation(rInfoMgr.current, currency, fiscalYear);
 
     dispatch({ handles: stocks, comingDivs, currency, fiscalYear, dateSeg: 'YTD', sumInfo, categoryDict });
   }, []);
+
+  const frush = useCallback(async () => {
+    const { currency, fiscalYear } = state;
+    if (!await frushDividend()) return;
+
+    const { stocks, comingDivs, sumInfo, categoryDict } = await loadFundation(rInfoMgr.current, currency, fiscalYear);
+    dispatch({ handles: stocks, comingDivs, dateSeg: 'YTD', sumInfo, categoryDict });
+  }, [state]);
 
   const loadUser = useCallback(() => {
     loadUsr().then(usr => usr && dispatch({ usr }));
@@ -208,5 +223,5 @@ export function useData() {
     dispatch({ holidays });
   }, []);
 
-  return { state, loadUser, initial, loadCalendarTips, changeGain };
+  return { state, loadUser, initial, frush, loadCalendarTips, changeGain };
 }

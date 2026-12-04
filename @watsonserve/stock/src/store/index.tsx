@@ -7,6 +7,7 @@ interface IStore {
   initial: () => Promise<void>;
   changeGain: (tSeg: string, currency: string) => Promise<void>;
   loadCalendarTips: () => Promise<void>;
+  frush: () => Promise<void>;
 }
 
 const Storer = createContext<IStore>({
@@ -14,19 +15,20 @@ const Storer = createContext<IStore>({
   initial: () => Promise.reject(),
   changeGain: () => Promise.reject(),
   loadCalendarTips: () => Promise.reject(),
+  frush: () => Promise.reject(),
 });
 
 export function Store(props: { children: ReactNode }) {
   const { children } = props;
-  const { state, loadUser, initial, loadCalendarTips, changeGain } = useData();
+  const { state, loadUser, initial, loadCalendarTips, changeGain, frush } = useData();
 
   useEffect(loadUser, []);
 
   return useMemo(() => (
-    <Storer.Provider value={{ state, initial, loadCalendarTips, changeGain }}>
+    <Storer.Provider value={{ state, initial, loadCalendarTips, changeGain, frush }}>
       {!state.usr ? <div>loading...</div> : children }
     </Storer.Provider>
-  ), [Storer.Provider, children, state, initial, changeGain]);
+  ), [Storer.Provider, children, state, initial, changeGain, frush]);
 }
 
 export function useStore() {

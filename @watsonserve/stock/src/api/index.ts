@@ -172,3 +172,10 @@ export async function saveFiscalYear(period: string): Promise<void> {
   const { status, msg } = body as Record<string, any>;
   return 200 === status ? undefined : Promise.reject(new Error(msg));
 }
+
+export async function frushDividend() {
+  const resp = await request({
+    api: `${globalThis.location?.origin || ''}/api/frush-dividend`
+  });
+  return resp.ok;
+}
