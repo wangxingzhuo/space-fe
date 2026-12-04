@@ -27,7 +27,7 @@
     "@rsbuild/plugin-node-polyfill": "^1.3.0",
     "@rsbuild/plugin-react": "^1.4.1",
     "@rsbuild/plugin-stylus": "^1.2.0",
-    "@rsbuild/plugin-svgr": "^1.2.0"
+    "@rsbuild/plugin-svgr": "^2.0.6"
   },
   "peerDependencies": {
     "typescript": "^6.0.3"
