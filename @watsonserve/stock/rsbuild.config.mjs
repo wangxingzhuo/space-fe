@@ -30,7 +30,7 @@ export default defineConfig({
         secure: false,
         changeOrigin: true,
         headers: {
-          Cookie: 'sess=st368fbfff4d383f105a7e88d07898cc4e'
+          Cookie: 'sess=st40a4e7176ccd89de35e3ea095431048e'
         }
         // pathRewrite: { '^/api': '' },
       },

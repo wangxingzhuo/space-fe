@@ -1,19 +1,21 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { loadRecords } from '@/api';
 import { EnMarket, EnTType, type ITade } from '@/entities';
 import { viewRow } from '@/helpers/view-data';
 import DataTable from '@/components/data-table';
 import RecordFilters from '@/components/record-filters';
 import classes from '@/components/data-table/index.module.styl';
+import pageClasses from './index.module.styl';
 
-function getQuarterRange(offset: number, anchor: Date) {
-  const quarterMonth = Math.floor(anchor.getUTCMonth() / 3) * 3 - offset * 3;
+const ROW_HEIGHT = 32;
+
+function getQuarterRange(anchor: Date) {
+  const quarterMonth = Math.floor(anchor.getUTCMonth() / 3) * 3;
   const start = Date.UTC(anchor.getUTCFullYear(), quarterMonth, 1);
-  const nextQuarter = Date.UTC(anchor.getUTCFullYear(), quarterMonth + 3, 1);
 
   return {
     start: Math.floor(start / 1000),
-    end: offset ? Math.floor(nextQuarter / 1000) - 1 : Math.floor(anchor.getTime() / 1000)
+    end: Math.floor(anchor.getTime() / 1000)
   };
 }
 
@@ -22,113 +24,114 @@ export default function Records() {
   const [records, setRecords] = useState<ITade[]>([]);
   const [market, setMarket] = useState<EnMarket | null>(null);
   const [tradeType, setTradeType] = useState<EnTType | null>(null);
-  const pageOffset = useRef(-1);
-  const loading = useRef(false);
-  const requestId = useRef(0);
-  const quarterAnchor = useRef(new Date());
-  const loadArmed = useRef(true);
-  const hasMore = useRef(true);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const loadState = useRef({
+    quarter: new Date(),
+    status: 'armed' as 'armed' | 'loading' | 'done'
+  });
 
-  const loadPage = useCallback(async (offset: number, replace: boolean) => {
-    if (loading.current || !hasMore.current) return;
+  const loadPage = useCallback(async (
+    replace: boolean,
+    queryMarket: EnMarket | null,
+    queryTradeType: EnTType | null,
+    recordCount: number,
+    state = loadState.current
+  ) => {
+    if ('loading' === state.status || 'done' === state.status) return;
 
-    loading.current = true;
-    const currentRequestId = ++requestId.current;
+    state.status = 'loading';
 
     try {
-      let nextOffset = offset;
-      while (currentRequestId === requestId.current && hasMore.current) {
-        const { start, end } = getQuarterRange(nextOffset, quarterAnchor.current);
-        const list = await loadRecords(start, end, market, tradeType);
-        if (currentRequestId !== requestId.current) return;
+      while (loadState.current === state) {
+        const { start, end } = getQuarterRange(state.quarter);
+        const list = await loadRecords(start, end, queryMarket, queryTradeType);
+        if (loadState.current !== state) return;
+        state.quarter = new Date(start * 1000 - 1000);
 
         if (null === list) {
-          hasMore.current = false;
-          loadArmed.current = false;
+          state.status = 'done';
           return;
         }
 
         if (list.length) {
-          pageOffset.current = nextOffset;
+          recordCount += list.length;
           setRecords(current => replace ? list : [...current, ...list]);
-          return;
+
+          const viewportHeight = scrollRef.current?.clientHeight || window.innerHeight;
+          if (recordCount * ROW_HEIGHT >= viewportHeight) {
+            state.status = 'armed';
+            return;
+          }
+          replace = false;
         }
-
-        nextOffset++;
       }
-    } finally {
-      if (currentRequestId === requestId.current) {
-        loading.current = false;
-        if (hasMore.current) loadArmed.current = true;
+    } catch (error) {
+      if (loadState.current === state && 'done' !== state.status) {
+        state.status = 'armed';
       }
+      console.error(error);
     }
-  }, [market, tradeType]);
+  }, []);
 
-  useEffect(() => {
-    requestId.current++;
-    loading.current = false;
-    quarterAnchor.current = new Date();
-    pageOffset.current = -1;
-    hasMore.current = true;
-    loadArmed.current = true;
-    setRecords([]);
-    void loadPage(0, true);
-
-    return () => {
-      requestId.current++;
-      loading.current = false;
+  const resetAndLoad = useCallback((
+    queryMarket: EnMarket | null,
+    queryTradeType: EnTType | null
+  ) => {
+    const state = {
+      quarter: new Date(),
+      status: 'armed' as 'armed' | 'loading' | 'done'
     };
+    loadState.current = state;
+    setRecords([]);
+    void loadPage(true, queryMarket, queryTradeType, 0, state);
   }, [loadPage]);
 
-  useLayoutEffect(() => {
-    const distanceToBottom = document.documentElement.scrollHeight - window.scrollY - window.innerHeight;
-    if (distanceToBottom > window.innerHeight * 0.2) {
-      loadArmed.current = true;
-    }
-  }, [records]);
+  useEffect(() => {
+    const state = loadState.current;
+    void loadPage(true, market, tradeType, 0, state);
 
-  const handleScroll = useCallback(() => {
-    const distanceToBottom = document.documentElement.scrollHeight - window.scrollY - window.innerHeight;
-    if (distanceToBottom > window.innerHeight * 0.2) {
-      loadArmed.current = true;
+    return () => {
+      if (loadState.current === state) loadState.current = { ...state };
+    };
+  }, []);
+
+  const handleScroll = useCallback((event: React.UIEvent<HTMLDivElement>) => {
+    const { clientHeight, scrollHeight, scrollTop } = event.currentTarget;
+    const state = loadState.current;
+    const distanceToBottom = scrollHeight - scrollTop - clientHeight;
+    if (distanceToBottom > clientHeight * 0.2) {
+      if ('loading' !== state.status && 'done' !== state.status) state.status = 'armed';
       return;
     }
 
-    if (loadArmed.current && !loading.current) {
-      loadArmed.current = false;
-      void loadPage(pageOffset.current + 1, false);
+    if ('armed' === state.status) {
+      void loadPage(false, market, tradeType, records.length);
     }
-  }, [loadPage]);
+  }, [loadPage, market, records.length, tradeType]);
 
-  useEffect(() => {
-    let frame: number | null = null;
-    const scheduleScrollCheck = () => {
-      if (null !== frame) return;
-      frame = window.requestAnimationFrame(() => {
-        frame = null;
-        handleScroll();
-      });
-    };
+  const handleMarketChange = useCallback((nextMarket: EnMarket | null) => {
+    setMarket(nextMarket);
+    resetAndLoad(nextMarket, tradeType);
+  }, [resetAndLoad, tradeType]);
 
-    window.addEventListener('scroll', scheduleScrollCheck, { passive: true });
-
-    return () => {
-      window.removeEventListener('scroll', scheduleScrollCheck);
-      if (null !== frame) window.cancelAnimationFrame(frame);
-    };
-  }, [handleScroll]);
+  const handleTradeTypeChange = useCallback((nextTradeType: EnTType | null) => {
+    setTradeType(nextTradeType);
+    resetAndLoad(market, nextTradeType);
+  }, [market, resetAndLoad]);
 
   const data = records.map(item => viewRow(classes, headerFileds, item));
 
   return (
-    <div className="app">
+    <div className={`app ${pageClasses.records}`}>
       <RecordFilters
         market={market}
         tradeType={tradeType}
-        onMarketChange={setMarket}
-        onTradeTypeChange={setTradeType}
+        onMarketChange={handleMarketChange}
+        onTradeTypeChange={handleTradeTypeChange}
       />
-      <DataTable headerFileds={headerFileds} viewData={data} />
+      <div className={pageClasses.scroll} ref={scrollRef} onScroll={handleScroll}>
+        <DataTable headerFileds={headerFileds} viewData={data} />
+      </div>
     </div>
   );
 }
