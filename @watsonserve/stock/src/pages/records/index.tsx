@@ -1,13 +1,14 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useMemo, useCallback, useEffect, useRef, useState } from 'react';
 import { loadRecords } from '@/api';
 import { EnMarket, EnTType, type ITade } from '@/entities';
 import { viewRow } from '@/helpers/view-data';
 import DataTable from '@/components/data-table';
-import RecordFilters from '@/components/record-filters';
+import RecordFilters, { IFilterType } from '@/components/record-filters';
 import classes from '@/components/data-table/index.module.styl';
 import pageClasses from './index.module.styl';
 
 const ROW_HEIGHT = 32;
+const headerFileds = ['ttime', 'nc', 'cost', 'count', 'realise'];
 
 function getQuarterRange(anchor: Date) {
   const quarterMonth = Math.floor(anchor.getUTCMonth() / 3) * 3;
@@ -19,116 +20,86 @@ function getQuarterRange(anchor: Date) {
   };
 }
 
+enum EnLoadStat {
+  ARMED = 'armed',
+  LOADING = 'loading',
+  DONE = 'done',
+}
+
 export default function Records() {
-  const headerFileds = ['ttime', 'nc', 'cost', 'count', 'realise'];
   const [records, setRecords] = useState<ITade[]>([]);
-  const [market, setMarket] = useState<EnMarket | null>(null);
-  const [tradeType, setTradeType] = useState<EnTType | null>(null);
+  const [conds, setConds] = useState<IFilterType>({ market: null, tradeType: null });
   const scrollRef = useRef<HTMLDivElement>(null);
-  const loadState = useRef({
-    quarter: new Date(),
-    status: 'armed' as 'armed' | 'loading' | 'done'
-  });
+  const loadState = useRef({ quarter: new Date(), status: EnLoadStat.ARMED  });
+  const data = useMemo(() => records.map(item => viewRow(classes, headerFileds, item)), [records]);
 
-  const loadPage = useCallback(async (
-    replace: boolean,
-    queryMarket: EnMarket | null,
-    queryTradeType: EnTType | null,
-    recordCount: number,
-    state = loadState.current
-  ) => {
-    if ('loading' === state.status || 'done' === state.status) return;
+  const loadPage = useCallback(async (replace: boolean, query: IFilterType, recordCount: number, state = loadState.current) => {
+    if (EnLoadStat.ARMED !== state.status) return;
 
-    state.status = 'loading';
+    state.status = EnLoadStat.LOADING;
 
     try {
       while (loadState.current === state) {
         const { start, end } = getQuarterRange(state.quarter);
-        const list = await loadRecords(start, end, queryMarket, queryTradeType);
+        const list = await loadRecords(start, end, query.market, query.tradeType);
         if (loadState.current !== state) return;
+
         state.quarter = new Date(start * 1000 - 1000);
 
         if (null === list) {
-          state.status = 'done';
+          state.status = EnLoadStat.DONE;
           return;
         }
 
-        if (list.length) {
-          recordCount += list.length;
-          setRecords(current => replace ? list : [...current, ...list]);
+        if (!list.length) continue;
 
-          const viewportHeight = scrollRef.current?.clientHeight || window.innerHeight;
-          if (recordCount * ROW_HEIGHT >= viewportHeight) {
-            state.status = 'armed';
-            return;
-          }
-          replace = false;
+        recordCount += list.length;
+        setRecords(current => replace ? list : [...current, ...list]);
+
+        const viewportHeight = scrollRef.current?.clientHeight || window.innerHeight;
+        if (recordCount * ROW_HEIGHT >= viewportHeight) {
+          state.status = EnLoadStat.ARMED;
+          return;
         }
+        replace = false;
       }
     } catch (error) {
-      if (loadState.current === state && 'done' !== state.status) {
-        state.status = 'armed';
+      if (loadState.current === state && EnLoadStat.DONE !== state.status) {
+        state.status = EnLoadStat.ARMED;
       }
       console.error(error);
     }
   }, []);
 
-  const resetAndLoad = useCallback((
-    queryMarket: EnMarket | null,
-    queryTradeType: EnTType | null
-  ) => {
-    const state = {
-      quarter: new Date(),
-      status: 'armed' as 'armed' | 'loading' | 'done'
-    };
+  const resetAndLoad = useCallback((query: IFilterType) => {
+    setConds(query);
+    const state = { quarter: new Date(), status: EnLoadStat.ARMED };
     loadState.current = state;
     setRecords([]);
-    void loadPage(true, queryMarket, queryTradeType, 0, state);
+    loadPage(true, query, 0, state);
   }, [loadPage]);
+
+  const handleScroll = useCallback((event: React.UIEvent<HTMLDivElement>) => {
+    const { clientHeight, scrollHeight, scrollTop } = event.currentTarget;
+    const state = loadState.current;
+    const distanceToBottom = scrollHeight - scrollTop - clientHeight;
+
+    distanceToBottom < clientHeight * 0.2 && EnLoadStat.ARMED === state.status && loadPage(false, conds, records.length);
+  }, [loadPage, conds, records.length]);
+
 
   useEffect(() => {
     const state = loadState.current;
-    void loadPage(true, market, tradeType, 0, state);
+    loadPage(true, conds, 0, state);
 
     return () => {
       if (loadState.current === state) loadState.current = { ...state };
     };
   }, []);
 
-  const handleScroll = useCallback((event: React.UIEvent<HTMLDivElement>) => {
-    const { clientHeight, scrollHeight, scrollTop } = event.currentTarget;
-    const state = loadState.current;
-    const distanceToBottom = scrollHeight - scrollTop - clientHeight;
-    if (distanceToBottom > clientHeight * 0.2) {
-      if ('loading' !== state.status && 'done' !== state.status) state.status = 'armed';
-      return;
-    }
-
-    if ('armed' === state.status) {
-      void loadPage(false, market, tradeType, records.length);
-    }
-  }, [loadPage, market, records.length, tradeType]);
-
-  const handleMarketChange = useCallback((nextMarket: EnMarket | null) => {
-    setMarket(nextMarket);
-    resetAndLoad(nextMarket, tradeType);
-  }, [resetAndLoad, tradeType]);
-
-  const handleTradeTypeChange = useCallback((nextTradeType: EnTType | null) => {
-    setTradeType(nextTradeType);
-    resetAndLoad(market, nextTradeType);
-  }, [market, resetAndLoad]);
-
-  const data = records.map(item => viewRow(classes, headerFileds, item));
-
   return (
     <div className={pageClasses['records-page']}>
-      <RecordFilters
-        market={market}
-        tradeType={tradeType}
-        onMarketChange={handleMarketChange}
-        onTradeTypeChange={handleTradeTypeChange}
-      />
+      <RecordFilters conds={conds} onChange={resetAndLoad} />
       <div className={pageClasses['scroll-wrapper']} ref={scrollRef} onScroll={handleScroll}>
         <DataTable headerFileds={headerFileds} viewData={data} />
       </div>

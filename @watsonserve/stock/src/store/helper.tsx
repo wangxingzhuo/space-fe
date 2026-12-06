@@ -147,6 +147,12 @@ async function loadFundation(rMgr: RInfoMgr, currency: string, fiscalYear: strin
   return { stocks, comingDivs, sumInfo, categoryDict };
 }
 
+function uniTitle(a: string, b: string) {
+  if (a.includes(b)) return a;
+  if (b.includes(a)) return b;
+  return `${a} & ${b}`;
+}
+
 export function useData() {
   const rInfoMgr = useRef(new RInfoMgr());
   const [state, dispatch] = useReducer(
@@ -208,7 +214,7 @@ export function useData() {
         Object.assign(afterOne, {
           start: start,
           end: Math.max(end, afterOne.end),
-          title: `${title} & ${afterOne.title}`,
+          title: uniTitle(title, afterOne.title),
           desc: `${market}: ${desc}; ${afterOne.desc}`
         });
         continue;
