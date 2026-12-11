@@ -1,0 +1,57 @@
+{
+  "name": "@watsonserve/file-explorer",
+  "version": "0.0.1-alpha.0",
+  "private": true,
+  "scripts": {
+    "start": "rsbuild dev --open",
+    "build": "rsbuild build",
+    "preview": "rsbuild preview"
+  },
+  "dependencies": {
+    "@types/lodash": "^4.17.20",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@watsonserve/resources": "workspace:../resources",
+    "@watsonserve/audio-player": "workspace:../audio-player",
+    "@watsonserve/connector": "workspace:../connector",
+    "@watsonserve/utils": "workspace:../utils/dist",
+    "@watsonserve/ui": "workspace:../ui/dist",
+    "events": "^3.3.0",
+    "lodash": "^4.17.21",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-router-dom": "^7.9.5"
+  },
+  "devDependencies": {
+    "@rsbuild/core": "^1.6.2",
+    "@rsbuild/plugin-node-polyfill": "^1.3.0",
+    "@rsbuild/plugin-react": "^1.4.1",
+    "@rsbuild/plugin-stylus": "^1.2.0",
+    "@rsbuild/plugin-svgr": "^2.0.6"
+  },
+  "peerDependencies": {
+    "typescript": "^6.0.3"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "proxy": "http://127.0.0.1:8080"
+}
