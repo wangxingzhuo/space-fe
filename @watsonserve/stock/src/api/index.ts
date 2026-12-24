@@ -127,11 +127,11 @@ export async function loadRecords(
   if (204 === responseStatus) return null;
 
   const { status, msg, data } = body as Record<string, any>;
-  if (204 === status) return null;
-  if (200 !== responseStatus || 200 !== status || !Array.isArray(data)) {
+  const { list, has_more: hasMore } = data;
+  if (200 !== responseStatus || 200 !== status || !Array.isArray(list)) {
     return Promise.reject(new Error(msg || statusText || 'No data received'));
   }
-  return data;
+  return list.length || hasMore ? list : null;
 }
 
 export async function loadCalendar() {
