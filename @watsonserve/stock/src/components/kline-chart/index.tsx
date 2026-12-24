@@ -12,6 +12,7 @@ import {
 import classes from './style.module.styl';
 import { loadIndex } from '@/api';
 import CandleDetail from './candle-detail';
+import { classify } from '@watsonserve/utils';
 
 export interface ClosePoint {
   time: number;
@@ -339,32 +340,29 @@ export default function KLineChart() {
 
   return (
     <section className={classes['contain']} aria-label={`${periodLabel}K线`}>
-      <div className={classes['header']}>
-        <h2>{periodLabel}K线</h2>
-        <div className={classes['toolbar']}>
-          <div className={classes['legend']} aria-label="均线和布林线">
-            {movingAverages.map(({ window, color }) => (
-              <span key={window} style={{ color }}>
-                <i style={{ backgroundColor: color }} />
-                MA{window} {movingAverageData
-                  .find(average => average.window === window)
-                  ?.data.at(-1)?.value.toLocaleString('zh-CN', { maximumFractionDigits: 2 }) || '—'}
-              </span>
-            ))}
-          </div>
-          <div className={classes['periods']} aria-label="选择K线周期">
-            {periodOptions.map(option => (
-              <button
-                key={option.value}
-                type="button"
-                className={period === option.value ? classes['active'] : undefined}
-                aria-pressed={period === option.value}
-                onClick={() => setPeriod(option.value)}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
+      <div className={classify(classes['header'], classes['toolbar'])}>
+        <div className={classes['legend']} aria-label="均线和布林线">
+          {movingAverages.map(({ window, color }) => (
+            <span key={window} style={{ color }}>
+              <i style={{ backgroundColor: color }} />
+              MA{window} {movingAverageData
+                .find(average => average.window === window)
+                ?.data.at(-1)?.value.toLocaleString('zh-CN', { maximumFractionDigits: 2 }) || '—'}
+            </span>
+          ))}
+        </div>
+        <div className={classes['periods']} aria-label="选择K线周期">
+          {periodOptions.map(option => (
+            <button
+              key={option.value}
+              type="button"
+              className={period === option.value ? classes['active'] : undefined}
+              aria-pressed={period === option.value}
+              onClick={() => setPeriod(option.value)}
+            >
+              {option.label}
+            </button>
+          ))}
         </div>
       </div>
       {data.length === 0
