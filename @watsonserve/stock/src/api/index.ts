@@ -26,6 +26,18 @@ interface IHandle {
   fxs: Record<string, number>;
 }
 
+interface IIndexData {
+  time: number;
+  c: number;
+}
+
+export async function loadIndex() {
+  const { data: body } = await request({
+    api: `${globalThis.location?.origin || ''}/api/index`
+  });
+  return (body as Record<string, IIndexData[]>).data;
+}
+
 export async function loadHoldings() {
   const { data: body } = await request({
     api: `${globalThis.location?.origin || ''}/api/holdings`

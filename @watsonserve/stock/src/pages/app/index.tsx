@@ -6,6 +6,7 @@ import DataTable from '@/components/data-table';
 import Summary from './summary';
 import viewTableClasses from '@/components/data-table/index.module.styl';
 import Category from '@/components/category';
+import KLineChart from '@/components/kline-chart';
 
 export default function App() {
   const [statMsg, setStatMsg] = useState(' ');
@@ -21,8 +22,7 @@ export default function App() {
     [sortBy, handles]
   );
 
-  const handleDataClick = useCallback((y: number, nc: string) => {
-  }, []);
+  const handleDataClick = useCallback((_y: number, _nc: string) => {}, []);
 
   const load = useCallback(async () => {
     setStatMsg('loading');
@@ -44,6 +44,7 @@ export default function App() {
       <Summary dateSeg={dateSeg} currency={currency} sumInfo={sumInfo} changeGain={changeGain} />
       <DataTable headerFileds={headerOrder} viewData={viewData} sortBy={sortBy} setSortBy={setSortBy} onClick={handleDataClick} />
       <Category holdings={handles} categoryDict={categoryDict} />
+      <KLineChart />
     </>
   )
 }
