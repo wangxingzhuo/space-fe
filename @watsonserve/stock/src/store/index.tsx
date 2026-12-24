@@ -7,7 +7,7 @@ interface IStore {
   initial: () => Promise<void>;
   changeGain: (tSeg: string, currency: string) => Promise<void>;
   loadCalendarTips: () => Promise<void>;
-  frush: () => Promise<void>;
+  frush: () => Promise<boolean>;
 }
 
 const Storer = createContext<IStore>({
