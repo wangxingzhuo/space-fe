@@ -187,10 +187,11 @@ export function useData() {
 
   const frush = useCallback(async () => {
     const { currency, fiscalYear } = state;
-    if (!await frushDividend()) return;
+    if (!await frushDividend()) return false;
 
     const { stocks, comingDivs, sumInfo, categoryDict } = await loadFundation(rInfoMgr.current, currency, fiscalYear);
     dispatch({ handles: stocks, comingDivs, dateSeg: 'YTD', sumInfo, categoryDict });
+    return true;
   }, [state]);
 
   const loadUser = useCallback(() => {
